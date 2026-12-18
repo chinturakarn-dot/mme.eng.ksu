@@ -1,0 +1,2481 @@
+/* ==========================================================================
+   ไฟล์ตกแต่งหน้าตาเว็บไซต์ (CSS)
+   สาขาวิชาวิศวกรรมเครื่องกลและเมคคาทรอนิกส์ มหาวิทยาลัยกาฬสินธุ์ (MME KSU)
+   --------------------------------------------------------------------------
+   วิธีเปลี่ยนสีหลักของเว็บ: แก้ไขรหัสสีในส่วน :root ด้านล่างนี้ได้เลย
+   ========================================================================== */
+
+:root {
+  /* สีหลัก: สีเลือดหมู (คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม) */
+  --primary: #8B1E24;
+  --primary-dark: #5C1115;
+  --primary-hover: #73171C;
+  --primary-soft: #FDF2F3;
+
+  /* สีรอง: สีฟ้าคราม (สีประจำมหาวิทยาลัยกาฬสินธุ์ #7CA3D5) */
+  --ksu-blue: #4A77B5;
+  --ksu-blue-light: #7CA3D5;
+  --ksu-blue-soft: #EFF5FC;
+
+  /* สีเน้นเพิ่มเติมสำหรับระดับ ปวส. / ป้ายแจ้งเตือน */
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+
+  /* สีพื้นหลังและตัวอักษร */
+  --bg-body: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border: #E2E8F0;
+
+  /* ความโค้งและเงา */
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+  --max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Sarabun', 'Prompt', Tahoma, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Prompt', 'Sarabun', Tahoma, sans-serif;
+  line-height: 1.35;
+  color: var(--text-main);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ================= แถบบนสุด (Top Bar) ================= */
+.top-bar {
+  background-color: var(--primary-dark);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.85rem;
+  padding: 8px 0;
+}
+
+.top-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.top-bar-links a:hover {
+  text-decoration: underline;
+  color: #FFFFFF;
+}
+
+/* ================= แถบเมนูหลัก (Navbar) ================= */
+.navbar {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 70%, var(--ksu-blue) 100%);
+  color: #FFFFFF;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(139, 30, 36, 0.25);
+}
+
+.brand-logo.has-image {
+  width: auto;
+  height: 54px;
+  background: transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(139, 30, 36, 0.22);
+}
+
+.brand-logo img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+.brand-text-th {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--primary-dark);
+  line-height: 1.25;
+}
+
+.brand-text-en {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+
+.nav-menu a {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 9px;
+  color: var(--text-main);
+}
+
+.nav-menu a:hover {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+.nav-menu a.active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+/* ================= ปุ่มกด (Buttons) ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 11px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-white {
+  background-color: #FFFFFF;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.btn-white:hover {
+  background-color: #F8FAFC;
+  transform: translateY(-1px);
+}
+
+.btn-outline-white {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn-outline-white:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-soft);
+}
+
+.btn-facebook {
+  background-color: #1877F2;
+  color: #FFFFFF;
+}
+
+.btn-facebook:hover {
+  background-color: #1464CE;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* ================= ปุ่มเพจ Facebook ส่วนท้ายและปุ่มลอยติดต่อด่วน ================= */
+.fb-footer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(24, 119, 242, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.fb-footer-badge:hover {
+  background-color: #1877F2;
+  border-color: #1877F2;
+  color: #FFFFFF;
+}
+
+.fb-float-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background-color: #1877F2;
+  color: #FFFFFF;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(24, 119, 242, 0.38);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fb-float-btn:hover {
+  background-color: #1464CE;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(24, 119, 242, 0.48);
+}
+
+@media (max-width: 720px) {
+  .fb-float-btn {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .fb-float-label {
+    display: none;
+  }
+}
+
+/* ================= ส่วนหัวหน้าแรก (Hero Section) ================= */
+.hero {
+  background: linear-gradient(128deg, #4B0D11 0%, var(--primary) 58%, #355C8C 100%);
+  color: #FFFFFF;
+  padding: 64px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-family: 'Prompt', sans-serif;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  color: #FFFFFF;
+  font-size: 2.0rem;
+  font-weight: 700;
+  line-height: 1.38;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.05rem;
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-card {
+  background: rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.hero-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+
+.hero-stat-box {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 10px 8px;
+  border-radius: 10px;
+}
+
+.hero-stat-num {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #FFFFFF;
+}
+
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* การ์ดสารและคำคมจากหัวหน้าสาขาวิชาฯ บนแบนเนอร์หน้าแรก */
+.hotline-card {
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.hotline-header-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #FEF3C7;
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.hotline-profile {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.hotline-photo-box {
+  width: 138px;
+  height: 172px;
+  flex-shrink: 0;
+  background-color: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hotline-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: scale(1.06);
+  transform-origin: bottom center;
+  margin-bottom: 0;
+  border-radius: 0;
+  background-color: #FFFFFF;
+}
+
+.hotline-info {
+  flex: 1;
+}
+
+.hotline-name-th {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.hotline-role {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.hotline-quote {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.12);
+  border-left: 4px solid #FBBF24;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .hotline-profile {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ================= หัวข้อของหน้าย่อย (Page Header) ================= */
+.page-header {
+  background: linear-gradient(120deg, var(--primary-dark) 0%, var(--primary) 70%, #3E6799 100%);
+  color: #FFFFFF;
+  padding: 44px 0;
+}
+
+.page-header h1 {
+  color: #FFFFFF;
+  font-size: 1.95rem;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 720px;
+}
+
+/* ================= โครงสร้าง Section & Grid ================= */
+.section {
+  padding: 60px 0;
+}
+
+.section-alt {
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  background-color: var(--primary-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* ================= การ์ด (Cards) ================= */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  background-color: #F1F5F9;
+}
+
+.badge {
+  display: inline-block;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.badge-maroon {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+.badge-blue {
+  background-color: var(--ksu-blue-soft);
+  color: var(--ksu-blue);
+}
+
+.badge-amber {
+  background-color: var(--amber-soft);
+  color: var(--amber);
+}
+
+.program-card {
+  border-top: 4px solid var(--primary);
+}
+
+.program-card.mechatronics {
+  border-top-color: var(--ksu-blue);
+}
+
+.program-card.automotive {
+  border-top-color: #D97706;
+}
+
+.home-program-card {
+  cursor: pointer;
+}
+
+.home-program-card:hover .card-title {
+  color: var(--primary);
+}
+
+.home-program-card.mechatronics:hover .card-title {
+  color: var(--ksu-blue);
+}
+
+.home-program-card.automotive:hover .card-title {
+  color: #B45309;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 10px 0 6px;
+}
+
+.card-subtitle {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.card-list {
+  list-style: none;
+  margin: 12px 0 20px;
+  space-y: 6px;
+}
+
+.card-list li {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.card-list li::before {
+  content: "•";
+  color: var(--primary);
+  font-weight: bold;
+  position: absolute;
+  left: 4px;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+/* ================= ปรัชญาการศึกษาหน้าหลัก (Philosophy Banner) ================= */
+.philosophy-section {
+  padding: 36px 0 0;
+}
+
+.philosophy-banner {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--primary-soft) 52%, var(--ksu-blue-soft) 100%);
+  border: 1px solid #E2D4D6;
+  border-left: 6px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 26px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.philosophy-content {
+  flex: 1;
+}
+
+.philosophy-illust {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.philosophy-tag {
+  display: inline-block;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background-color: #FFFFFF;
+  border: 1px solid #F1D4D6;
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.philosophy-quote-th {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.72rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+.philosophy-quote-en {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ksu-blue);
+  margin-bottom: 14px;
+}
+
+.philosophy-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.philosophy-pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-main);
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.philosophy-pillar svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.philosophy-arrow {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .philosophy-illust {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .philosophy-banner {
+    padding: 22px 18px;
+  }
+
+  .philosophy-quote-th {
+    font-size: 1.32rem;
+  }
+
+  .philosophy-quote-en {
+    font-size: 0.95rem;
+  }
+
+  .philosophy-arrow {
+    display: none;
+  }
+}
+
+/* ================= เส้นทางศึกษาต่อ (Pathway Banner) ================= */
+.pathway-box {
+  background: linear-gradient(135deg, var(--primary-soft) 0%, var(--ksu-blue-soft) 100%);
+  border: 1px solid #E2D4D6;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ================= การ์ดบุคลากร & ป๊อปอัพประวัติส่วนตัว (Faculty & Modal) ================= */
+.faculty-card {
+  text-align: center;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.faculty-card:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.faculty-photo-wrap {
+  width: 100%;
+  height: 290px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.faculty-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  transition: transform 0.25s ease;
+}
+
+.faculty-card:hover .faculty-photo {
+  transform: scale(1.03);
+}
+
+.faculty-card-body {
+  padding: 18px 20px 22px;
+  width: 100%;
+}
+
+.faculty-name-th {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.faculty-card:hover .faculty-name-th {
+  color: var(--primary);
+}
+
+.faculty-name-en {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* หน้าต่างป๊อปอัพประวัติอาจารย์ (Modal) */
+.faculty-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.faculty-modal-backdrop.open {
+  display: flex;
+}
+
+.faculty-modal {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border-top: 5px solid var(--primary);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  position: relative;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.faculty-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.faculty-modal-close:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.faculty-modal-header {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.faculty-modal-photo-box {
+  width: 136px;
+  height: 170px;
+  flex-shrink: 0;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.faculty-modal-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.faculty-modal-heading {
+  flex: 1;
+  padding-right: 24px;
+}
+
+.faculty-modal-name-th {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 3px;
+}
+
+.faculty-modal-name-en {
+  font-size: 0.92rem;
+  color: var(--ksu-blue);
+  font-weight: 600;
+}
+
+.faculty-modal-contact {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.faculty-modal-section {
+  margin-bottom: 20px;
+}
+
+.faculty-modal-section-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.faculty-edu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faculty-edu-item {
+  background-color: var(--bg-body);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.faculty-edu-degree {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text-main);
+}
+
+.faculty-edu-inst {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.faculty-research-empty {
+  background-color: var(--bg-body);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* การ์ดข่าวและหน้าต่างป๊อปอัพอ่านรายละเอียดข่าวเต็ม */
+.news-has-modal {
+  cursor: pointer;
+}
+
+.news-has-modal:hover .card-title {
+  color: var(--primary);
+}
+
+.news-modal {
+  max-width: 720px;
+}
+
+.news-modal-img {
+  width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  background-color: #0F172A;
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+
+.news-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.news-thumb-btn {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0;
+  background: var(--bg-body);
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.news-thumb-btn:hover,
+.news-thumb-btn.active {
+  opacity: 1;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.news-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .news-gallery-thumbs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.news-modal-body {
+  background-color: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.news-modal-line {
+  font-size: 0.96rem;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  line-height: 1.65;
+}
+
+.news-modal-line:last-child {
+  margin-bottom: 0;
+}
+
+.news-modal-divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 12px 0;
+}
+
+@media (max-width: 600px) {
+  .faculty-modal {
+    padding: 22px 18px;
+  }
+
+  .faculty-modal-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .faculty-modal-heading {
+    padding-right: 0;
+  }
+}
+
+/* ================= รายการเอกสารดาวน์โหลด ================= */
+.download-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.download-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.download-item:hover {
+  border-color: var(--primary);
+}
+
+/* ================= ปุ่มกรองหมวดหมู่ (Filter Tabs) ================= */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.88rem;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+/* ================= ส่วนท้ายเว็บไซต์ (Footer) ================= */
+.footer {
+  background-color: #161E2E;
+  color: #CBD5E1;
+  padding: 52px 0 24px;
+  font-size: 0.92rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer h3 {
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #94A3B8;
+}
+
+/* ================= รองรับหน้าจอมือถือ (Responsive) ================= */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 1060px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .navbar-inner {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .top-bar-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .brand-logo.has-image {
+    height: 44px;
+  }
+
+  .hero {
+    padding: 42px 0;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .grid-3,
+  .grid-2,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ================= หน้าเจาะลึกรายหลักสูตร (Program Detail Pages) ================= */
+.program-hero {
+  background: linear-gradient(125deg, #4B0D11 0%, var(--primary) 65%, #355C8C 100%);
+  color: #FFFFFF;
+  padding: 46px 0;
+}
+
+.program-hero.mechatronics {
+  background: linear-gradient(125deg, #1E3A5F 0%, var(--ksu-blue) 62%, var(--primary) 100%);
+}
+
+.program-hero.automotive {
+  background: linear-gradient(125deg, #78350F 0%, #B45309 62%, var(--primary-dark) 100%);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 16px;
+}
+
+.breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.program-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.program-switcher a {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.84rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.program-switcher a:hover,
+.program-switcher a.active {
+  background: #FFFFFF;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.fact-box {
+  background: rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.fact-label {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 2px;
+}
+
+.fact-value {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+/* กล่องใบรับรองปริญญาจากสภาวิศวกร (Accreditation Showcase) */
+.accreditation-card {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 48%, var(--primary-soft) 100%);
+  border: 1px solid #FDE68A;
+  border-left: 6px solid #B45309;
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.accreditation-tag {
+  display: inline-block;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #92400E;
+  background-color: #FEF3C7;
+  border: 1px solid #FDE68A;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.accreditation-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+.accreditation-subtitle {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #92400E;
+  margin-bottom: 10px;
+}
+
+.accreditation-desc {
+  font-size: 0.94rem;
+  color: var(--text-main);
+  line-height: 1.65;
+}
+
+.accreditation-cert-box {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 10px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.accreditation-cert-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+}
+
+.accreditation-cert-img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.accreditation-zoom-hint {
+  margin-top: 8px;
+  text-align: center;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .accreditation-card {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+  }
+}
+
+.info-table th,
+.info-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.info-table th {
+  width: 34%;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background-color: #F8FAFC;
+}
+
+.credit-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.credit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.credit-col-w {
+  width: 17.5%;
+}
+
+.credit-table thead th {
+  background-color: var(--primary-dark);
+  color: #FFFFFF;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--primary-dark);
+}
+
+.credit-table thead th + th {
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.credit-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.credit-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.credit-val-single {
+  text-align: center;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  border-left: 1px solid var(--border);
+}
+
+.credit-val-split {
+  text-align: center;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  border-left: 1px solid var(--border);
+}
+
+.credit-main-row td {
+  background-color: var(--primary-soft);
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.credit-sub-row .credit-title-cell,
+.credit-split-header-row .credit-title-cell {
+  padding-left: 24px;
+}
+
+.credit-split-header-row .credit-val-split {
+  background-color: #F8FAFC;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.credit-deep-sub-row .credit-title-cell {
+  padding-left: 40px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.credit-total-row td {
+  background-color: #F1F5F9;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  color: var(--primary-dark);
+  border-top: 2px solid #CBD5E1;
+}
+
+.course-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.course-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.course-code {
+  font-family: 'Prompt', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.plan-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.plan-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.plan-chart-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.plan-chart-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background-color: var(--primary-soft);
+  border: 1px solid #F1D4D6;
+  padding: 7px 14px 7px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.plan-chart-icon-btn:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.plan-chart-icon-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(139, 30, 36, 0.14);
+}
+
+.plan-chart-modal {
+  max-width: 1100px;
+  padding: 22px;
+}
+
+.plan-chart-img-frame {
+  background-color: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  overflow-x: auto;
+}
+
+.plan-chart-modal-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.plan-tab-btn {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.plan-tab-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.plan-panel {
+  display: none;
+}
+
+.plan-panel.active {
+  display: block;
+}
+
+.semester-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.semester-header {
+  background: #F1F5F9;
+  padding: 10px 16px;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.semester-list {
+  list-style: none;
+  padding: 10px 16px;
+}
+
+.semester-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.89rem;
+}
+
+.semester-list li:last-child {
+  border-bottom: none;
+}
+
+.plo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.plo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.plo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.plo-code {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: var(--primary);
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+
+.plo-type {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ksu-blue);
+  background-color: var(--ksu-blue-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.plo-sublist {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plo-subitem {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  background-color: var(--bg-body);
+  border-left: 3px solid var(--ksu-blue);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.plo-subitem strong {
+  color: var(--primary-dark);
+  font-family: 'Prompt', sans-serif;
+}
+
+.ylo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.ylo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+@media (max-width: 960px) {
+  .fact-grid,
+  .ylo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .plo-grid,
+  .course-chip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .fact-grid,
+  .ylo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= หน้าห้องปฏิบัติการและสิ่งสนับสนุนการเรียนรู้ (labs.html) ================= */
+.lab-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.lab-stat-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.lab-stat-item:nth-child(even) {
+  border-top-color: var(--ksu-blue);
+}
+
+.lab-stat-num {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.lab-stat-item:nth-child(even) .lab-stat-num {
+  color: var(--ksu-blue);
+}
+
+.lab-stat-label {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.lab-filter-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.lab-filter-label {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+}
+
+.lab-filter-bar {
+  margin-bottom: 0;
+}
+
+.lab-room-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.lab-room-section:nth-child(even) {
+  border-top-color: var(--ksu-blue);
+}
+
+.lab-room-header {
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-room-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lab-code-pill {
+  display: inline-block;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: var(--primary-dark);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.lab-room-title-th {
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.lab-room-title-en {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.94rem;
+  color: var(--ksu-blue);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.lab-room-location {
+  display: inline-block;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+/* กล่องแผนผังห้องปฏิบัติการและรายการครุภัณฑ์ตามผัง */
+.lab-plan-box {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 22px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+
+.lab-plan-preview {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.lab-plan-preview:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.lab-plan-img {
+  width: 100%;
+  max-height: 310px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.lab-plan-zoom-hint {
+  margin-top: 8px;
+  text-align: center;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.lab-plan-legend {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.lab-plan-legend-title {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.lab-legend-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.lab-legend-list li {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #F8FAFC;
+}
+
+/* แถบสรุปหัวข้อปฏิบัติการรวม (เช่น ห้องฝึกฝีมือพื้นฐาน 1.10) */
+.lab-practice-banner {
+  background: var(--primary-soft);
+  border: 1px solid #F1D4D6;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+
+.lab-practice-banner-title {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.lab-practice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lab-practice-chip {
+  background: #FFFFFF;
+  border: 1px solid #E2B8BC;
+  color: var(--primary-dark);
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* ส่วนหัวและการ์ดชุดทดลอง/อุปกรณ์ */
+.lab-eq-section-head {
+  margin-bottom: 14px;
+}
+
+.lab-eq-section-head h3 {
+  font-size: 1.08rem;
+  color: var(--primary-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lab-eq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.lab-eq-grid-single {
+  grid-template-columns: 1fr;
+}
+
+.lab-eq-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lab-eq-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: var(--shadow-md);
+}
+
+.lab-eq-card-single {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: stretch;
+}
+
+.lab-eq-media {
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+}
+
+.lab-eq-card-single .lab-eq-media {
+  border-bottom: none;
+  border-right: 1px solid var(--border);
+}
+
+.lab-eq-img-wrap {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  height: 235px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.lab-eq-card-single .lab-eq-img-wrap {
+  height: 270px;
+}
+
+.lab-eq-main-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.22s ease;
+}
+
+.lab-eq-img-wrap:hover .lab-eq-main-img {
+  transform: scale(1.03);
+}
+
+.lab-photo-count {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #FFFFFF;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.lab-eq-zoom-pill {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(139, 30, 36, 0.88);
+  color: #FFFFFF;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  opacity: 0.92;
+}
+
+.lab-eq-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.lab-eq-thumb-btn {
+  width: 64px;
+  height: 48px;
+  border-radius: 7px;
+  border: 2px solid #CBD5E1;
+  background: #FFFFFF;
+  padding: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease;
+}
+
+.lab-eq-thumb-btn.active,
+.lab-eq-thumb-btn:hover {
+  border-color: var(--primary);
+}
+
+.lab-eq-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.lab-eq-body {
+  padding: 16px 18px 18px;
+  flex: 1;
+}
+
+.lab-eq-title {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.lab-eq-topics-label {
+  display: inline-block;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  padding: 2px 9px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.lab-eq-topics-list {
+  padding-left: 18px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.lab-eq-topics-list li {
+  margin-bottom: 4px;
+}
+
+.lab-eq-topics-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* หมวดซอฟต์แวร์ทางวิศวกรรม (1.11) */
+.lab-software-sub {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.lab-software-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.lab-sw-card {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ksu-blue);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.lab-sw-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.lab-sw-code {
+  font-family: 'Prompt', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.lab-sw-cat {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.76rem;
+  color: var(--ksu-blue);
+  font-weight: 600;
+}
+
+.lab-sw-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.lab-sw-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ป๊อปอัพขยายรูปภาพห้องปฏิบัติการ (Lightbox Modal) */
+.lab-lightbox-modal {
+  max-width: 960px;
+}
+
+.lab-modal-img-stage {
+  background: #0F172A;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 62vh;
+  overflow: hidden;
+}
+
+.lab-modal-main-img {
+  max-width: 100%;
+  max-height: 58vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.lab-modal-thumbs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lab-modal-thumb {
+  width: 78px;
+  height: 58px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: #FFFFFF;
+  padding: 2px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.lab-modal-thumb.active,
+.lab-modal-thumb:hover {
+  border-color: var(--primary);
+}
+
+.lab-modal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+.lab-modal-topics {
+  margin-top: 14px;
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+@media (max-width: 960px) {
+  .lab-stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lab-plan-box,
+  .lab-eq-card-single {
+    grid-template-columns: 1fr;
+  }
+  .lab-eq-card-single .lab-eq-media {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .lab-software-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-room-section {
+    padding: 20px 16px;
+  }
+  .lab-software-grid,
+  .lab-eq-grid {
+    grid-template-columns: 1fr;
+  }
+}

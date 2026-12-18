@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#8B1E24"/>
+  <circle cx="700" cy="80" r="120" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="400" y="205" text-anchor="middle" fill="#ffffff" font-family="Tahoma, sans-serif" font-size="30" font-weight="bold">เปิดรับสมัครนักศึกษาใหม่</text>
+  <text x="400" y="255" text-anchor="middle" fill="#FDE8E9" font-family="Tahoma, sans-serif" font-size="20">วศ.บ. เครื่องกล • วศ.บ. เมคคาทรอนิกส์ • ปวส. เทคนิคยานยนต์</text>
+  <text x="400" y="305" text-anchor="middle" fill="#E2E8F0" font-family="Tahoma, sans-serif" font-size="16">มหาวิทยาลัยกาฬสินธุ์ พื้นที่ในเมือง</text>
+</svg>

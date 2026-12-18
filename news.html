@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ข่าวสารและดาวน์โหลด | สาขาวิชาวิศวกรรมเครื่องกลและเมคคาทรอนิกส์ มกส.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="news">
+
+  <div id="site-header"></div>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>ข่าวประชาสัมพันธ์และเอกสารดาวน์โหลด</h1>
+      <p>
+        ติดตามข่าวสารกิจกรรม การรับสมัครนักศึกษา ผลงานนวัตกรรม และดาวน์โหลดแบบฟอร์มสำคัญสำหรับนักศึกษาสาขาวิชาฯ
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Announcements</span>
+          <h2 class="section-title">ข่าวสารและกิจกรรม</h2>
+        </div>
+      </div>
+
+      <!-- รายการข่าวทั้งหมด ดึงจากไฟล์ data/content.js -->
+      <div class="grid-3" id="all-news-grid"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="downloads">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Student Resources</span>
+          <h2 class="section-title">เอกสารดาวน์โหลดสำหรับนักศึกษา</h2>
+          <p class="section-subtitle">แบบฟอร์มโครงงาน สหกิจศึกษา และการเข้าใช้ห้องปฏิบัติการ (นำไฟล์ PDF ไปวางในโฟลเดอร์ assets/docs/ ได้เลย)</p>
+        </div>
+      </div>
+
+      <!-- รายการดาวน์โหลด ดึงจากไฟล์ data/content.js -->
+      <div class="download-list" id="downloads-list"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="data/content.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

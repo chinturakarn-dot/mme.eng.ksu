@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#4A1216"/>
+  <rect x="40" y="40" width="720" height="370" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="400" y="215" text-anchor="middle" fill="#ffffff" font-family="Tahoma, sans-serif" font-size="26" font-weight="bold">โรงฝึกงานเครื่องจักรกลและ CNC</text>
+  <text x="400" y="260" text-anchor="middle" fill="#F1F5F9" font-family="Tahoma, sans-serif" font-size="16">Manufacturing &amp; CNC Machining Workshop</text>
+</svg>

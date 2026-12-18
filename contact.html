@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อสาขาวิชา | สาขาวิชาวิศวกรรมเครื่องกลและเมคคาทรอนิกส์ มกส.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+
+  <div id="site-header"></div>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>ติดต่อสาขาวิชาฯ</h1>
+      <p>
+        สอบถามข้อมูลหลักสูตร การสมัครเรียน การเทียบโอนรายวิชา หรือความร่วมมือทางวิชาการและสหกิจศึกษา
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <!-- ข้อมูลติดต่อ ดึงจากไฟล์ data/content.js -->
+        <div class="card" id="contact-details-box"></div>
+
+        <!-- แผนที่ตั้ง สาขาวิชาวิศวกรรมเครื่องกลและเมคคาทรอนิกส์ มกส. (พื้นที่ในเมือง) -->
+        <div class="card" style="padding: 16px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 8px 12px;">
+            <h3 style="font-size: 1.12rem; margin: 0;">แผนที่ตั้ง: อาคารปฏิบัติการเทคโนโลยีเครื่องกล (อาคาร 14)</h3>
+            <a href="https://www.google.com/maps/place/Department+of+Mechanical+Engineering.+KSU/@16.4486018,103.5314834,214m/data=!3m1!1e3!4m14!1m7!3m6!1s0x3122b5cfe5fce767:0xfd4a348ca8904a22!2sDepartment+of+Mechanical+Engineering.+KSU!8m2!3d16.4489969!4d103.5317333!16s%2Fg%2F11qpytjlpr!3m5!1s0x3122b5cfe5fce767:0xfd4a348ca8904a22!8m2!3d16.4489969!4d103.5317333!16s%2Fg%2F11qpytjlpr" target="_blank" rel="noopener" style="font-size: 0.86rem; font-weight: 600; color: var(--primary);">
+              📍 เปิดนำทางใน Google Maps ↗
+            </a>
+          </div>
+          <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border); flex: 1; min-height: 320px;">
+            <!-- พิกัดอาคารสาขาวิชาวิศวกรรมเครื่องกลและเมคคาทรอนิกส์ (16.4489969, 103.5317333) -->
+            <iframe
+              title="แผนที่ Department of Mechanical Engineering, KSU"
+              src="https://maps.google.com/maps?q=16.4489969,103.5317333&z=18&hl=th&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0; min-height: 320px;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="data/content.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

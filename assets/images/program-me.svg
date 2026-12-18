@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#7A181E"/>
+  <circle cx="680" cy="90" r="130" fill="#ffffff" fill-opacity="0.07"/>
+  <text x="400" y="205" text-anchor="middle" fill="#ffffff" font-family="Tahoma, sans-serif" font-size="30" font-weight="bold">วศ.บ. วิศวกรรมเครื่องกล</text>
+  <text x="400" y="250" text-anchor="middle" fill="#FDE8E9" font-family="Tahoma, sans-serif" font-size="19">Mechanical Engineering (B.Eng.)</text>
+  <text x="400" y="305" text-anchor="middle" fill="#E2E8F0" font-family="Tahoma, sans-serif" font-size="15">CAD/CAM/CAE • เครื่องจักรกล • พลังงาน &amp; การผลิต</text>
+</svg>

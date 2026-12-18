@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หลักสูตรที่เปิดสอน | สาขาวิชาวิศวกรรมเครื่องกลและเมคคาทรอนิกส์ มกส.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="programs">
+
+  <div id="site-header"></div>
+
+  <!-- หัวข้อหน้ารวมหลักสูตร -->
+  <section class="page-header">
+    <div class="container">
+      <h1>หลักสูตรที่เปิดสอน (3 หลักสูตร)</h1>
+      <p>
+        สาขาวิชาวิศวกรรมเครื่องกลและเมคคาทรอนิกส์ คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มหาวิทยาลัยกาฬสินธุ์
+        คลิกเลือกหลักสูตรด้านล่างเพื่อเข้าสู่หน้าข้อมูลโครงสร้างหลักสูตร แผนการเรียน และรายวิชาฉบับเต็ม
+      </p>
+    </div>
+  </section>
+
+  <!-- เนื้อหาเปรียบเทียบและลิงก์ไปหน้าแยกของแต่ละหลักสูตร -->
+  <section class="section">
+    <div class="container">
+      <!-- ปุ่มลิงก์ตรงไปยังหน้าของแต่ละหลักสูตร -->
+      <div class="filter-bar">
+        <a href="program-me.html" class="filter-btn active">1. หน้าหลักสูตร วศ.บ. วิศวกรรมเครื่องกล →</a>
+        <a href="program-mte.html" class="filter-btn">2. หน้าหลักสูตร วศ.บ. วิศวกรรมเมคคาทรอนิกส์ →</a>
+        <a href="program-auto.html" class="filter-btn">3. หน้าหลักสูตร ปวส. เทคนิคยานยนต์ →</a>
+      </div>
+
+      <!-- การ์ดสรุปทั้ง 3 หลักสูตร ดึงจากไฟล์ data/content.js -->
+      <div id="full-programs-list"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="data/content.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
